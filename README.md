@@ -343,7 +343,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/company_kb_agent
     username: postgres
-    password: postgres
+    password: ${DB_PASSWORD}
 ```
 
 ## 10. 启动方式
@@ -399,3 +399,8 @@ spring:
 - PostgreSQL 建表 SQL
 
 下一步建议进入第二步，实现 Spring Boot 后端工程、配置文件、实体、Mapper、文档解析、检索与问答主流程。
+
+
+### 数据库凭据安全
+
+启动后端前设置 `DB_PASSWORD` 环境变量；`DB_URL` 和 `DB_USERNAME` 可按环境覆盖。不得将实际数据库密码写入 Git。若曾在真实环境使用历史默认密码，请轮换。
